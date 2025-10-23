@@ -9,7 +9,6 @@ from .base import BaseStrategy
 
 class MessageBasedTrigger(BaseModel):
     """Trigger configuration based on message."""
-
     message_count: int = Field(default=6, ge=1, le=50, description="Number of messages that trigger memory processing.")
 
 
@@ -31,7 +30,6 @@ class TimeBasedTrigger(BaseModel):
 
 class InvocationConfig(BaseModel):
     """Configuration to invoke customer-owned memory processing pipeline."""
-
     topic_arn: str = Field(..., description="The ARN of the SNS topic for job notifications.")
     payload_delivery_bucket_name: str = Field(..., description="S3 bucket name for event payload delivery.")
 
